@@ -153,11 +153,16 @@ mvn spring-boot:run -pl user-service
 mvn spring-boot:run -pl product-service
 ```
 
+Before starting `order-service`, set `DB_PASSWORD`, `RABBITMQ_PASSWORD`, and
+the same `JWT_SECRET` used by `user-service` in that terminal. Use a secret of
+at least 32 bytes for HS256:
+
 ```powershell
+$env:DB_PASSWORD = "your-local-postgres-password"
+$env:JWT_SECRET = "the-same-long-random-secret-used-by-user-service"
+$env:RABBITMQ_PASSWORD = "ecommerce123"
 mvn spring-boot:run -pl order-service
 ```
-
-Before starting `order-service`, set `RABBITMQ_PASSWORD` in that terminal.
 
 ```powershell
 mvn spring-boot:run -pl gateway-service
@@ -298,8 +303,9 @@ has already been stored.
   Server on port `8888`.
 - Config Server reads the `v5` branch of this repository.
 - Set `DB_PASSWORD`, `JWT_SECRET`, and `RABBITMQ_PASSWORD` in each relevant
-  service process environment. Never use development fallback credentials in
-  production.
+  service process environment. The user and order services must use the same
+  `JWT_SECRET`, with at least 32 bytes for HS256. Never use development
+  fallback credentials in production.
 - The current user list and ID endpoints return the `User` entity. Review the
   API response and access controls before exposing these endpoints publicly.
 - Service security and database migration settings are development-oriented;
